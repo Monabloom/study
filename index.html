@@ -619,6 +619,42 @@ nav button.on svg{background:var(--pri-soft);animation:hop .45s cubic-bezier(.3,
 .pgrid b.bad{color:var(--warn)}
 .pleft{margin-top:12px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pleft em{font-style:normal;background:var(--warn-soft);color:var(--warn);border-radius:99px;padding:3px 10px;font-weight:600}
 .pleft.ok{color:var(--ok);font-weight:700}
+/* 高思页（11/30） */
+.gs-hero{margin:8px 0 14px;padding:20px 20px 18px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#5b5bd6 0%,#8b7cf6 60%,#b48cf2 100%);box-shadow:0 10px 28px rgba(91,91,214,.28);position:relative;overflow:hidden}
+.gs-hero::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.gs-hero h1{margin:2px 0 0;color:#fff}.gs-hero.sm h1{font-size:23px}
+.gs-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.85}
+.gs-next{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.16);font-size:14px;line-height:1.45;position:relative;z-index:1}
+.gs-pill{flex:none;background:#fff;color:#5b5bd6;font-weight:800;font-size:13px;border-radius:99px;padding:5px 11px}
+.gs-tip{margin-top:10px;font-size:14px;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;position:relative;z-index:1}
+.gs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gs-tile{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:22px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);border:1.5px solid transparent}
+.gs-tile:active{transform:scale(.98)}
+.gs-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:8px}
+.gs-t1 .gs-ic{background:var(--ok-soft)}.gs-t1 .gs-go{color:var(--ok)}
+.gs-t2 .gs-ic{background:var(--warn-soft)}.gs-t2 .gs-go{color:var(--warn)}
+.gs-tile b{font-size:16px}.gs-sub{font-size:13px;color:var(--sub)}.gs-go{margin-top:10px;font-size:13px;font-weight:700}
+.gs-how ol.gs-steps{margin:10px 0 0;padding-left:20px;line-height:1.8}
+.gs-ways{display:grid;gap:8px}.gs-ways div{background:var(--bg);border-radius:12px;padding:9px 12px;font-size:14px}.gs-ways span{display:block;color:var(--sub);font-size:13px}
+.gs-frac{font-size:14px;color:var(--faint)}.gs-frac b{font-size:24px;color:var(--ink);font-weight:800}
+.gs-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.gs-row:first-of-type{border-top:0}
+.gs-row.now{background:var(--pri-soft);margin:0 -10px;padding:12px 10px;border-radius:14px;border-top-color:transparent}
+.gs-chk{flex:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font:800 14px/1 -apple-system,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--faint)}
+.gs-row.ok .gs-chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.gs-row.ok .gs-body{opacity:.55}
+.gs-body{flex:1;cursor:pointer;min-width:0}.gs-meta{font-size:12px;color:var(--faint)}.gs-meta em{font-style:normal;color:#fff;background:var(--pri);border-radius:99px;padding:1px 7px;margin-left:4px}
+.gs-tt{font-weight:700;margin:1px 0}
+.gs-arrow{flex:none;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:99px;padding:5px 10px;cursor:pointer}
+.gs-tl{margin-top:12px;position:relative}
+.gs-tli{display:flex;gap:12px;align-items:flex-start;padding:9px 0;position:relative}
+.gs-tli>i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--card);border:2.5px solid var(--warn);position:relative;z-index:1}
+.gs-tli:not(:last-child)::before{content:"";position:absolute;left:5px;top:20px;bottom:-8px;width:2px;background:var(--line)}
+.gs-tli.past{opacity:.45}.gs-tli.past>i{background:var(--warn)}
+.gs-tli.next{background:var(--warn-soft);margin:0 -10px;padding:9px 10px;border-radius:14px}
+.gs-tli.next::before{left:15px}
+.gs-tm{font-size:14px;color:var(--sub)}.gs-st{font-size:12px;font-weight:700;color:var(--warn);flex:none;margin-top:3px}
+.gs-doc{padding:8px;overflow:hidden}.gs-doc img{display:block;width:100%;border-radius:10px;background:#fff}.gs-doc img+img{margin-top:6px}
 </style>
 </head>
 <body>
@@ -706,13 +742,16 @@ function rdDel(date) { if (DATA.readLog) { delete DATA.readLog[date]; tomb('read
 /* 素材库视频看完：DATA.vidSeen[网址的短码] = 日期 */
 const vidSeenOf = u => (DATA.vidSeen || {})[hashKey(u)];
 function setVidSeen(u, on) { DATA.vidSeen = DATA.vidSeen || {}; const k = hashKey(u); if (on) DATA.vidSeen[k] = todayStr(); else { delete DATA.vidSeen[k]; tomb('vidSeen/' + k); } save(); }
+/* 11/30 高思「四大时态语法」5 步打勾：DATA.tense[第几步] = 完成日期 */
+const tenseOf = i => (DATA.tense || {})[i];
+function setTense(i, on) { DATA.tense = DATA.tense || {}; if (on) DATA.tense[i] = todayStr(); else { delete DATA.tense[i]; tomb('tense/' + i); } save(); }
 /* 成绩记录：DATA.scores[id] = {d 日期, s 科目, k 考试, v 分数, f 满分} */
 /* 11/25 家长要：清空某一天的全部打卡（点错了用）；连带撤掉这天记的背完/复习/看完等，都留删除记号，云同步不会加回来 */
 function clearDay(date) {
   const n0 = JSON.stringify(DATA).length, del = (obj, path, k) => { if (obj && k in obj) { delete obj[k]; tomb(path + '/' + k); } };
   ['taskDone', 'tStart', 'taskMin', 'readLog', 'lite', 'ketMarks'].forEach(f => del(DATA[f], f, date));
   const byVal = (obj, path) => obj && Object.keys(obj).filter(k => obj[k] === date).forEach(k => { del(obj, path, k); DATA.tombV = DATA.tombV || {}; DATA.tombV[path + '/' + k] = date; });
-  byVal(DATA.wordLearn, 'wordLearn'); byVal(DATA.wordReview, 'wordReview'); byVal(DATA.wenyan, 'wenyan'); byVal(DATA.gushi, 'gushi'); byVal(DATA.ywSeen, 'ywSeen'); byVal(DATA.vidSeen, 'vidSeen');
+  byVal(DATA.wordLearn, 'wordLearn'); byVal(DATA.wordReview, 'wordReview'); byVal(DATA.wenyan, 'wenyan'); byVal(DATA.gushi, 'gushi'); byVal(DATA.ywSeen, 'ywSeen'); byVal(DATA.vidSeen, 'vidSeen'); byVal(DATA.tense, 'tense');
   if (DATA.ket) byVal(DATA.ket.done, 'ket/done');
   Object.entries(DATA.mw || {}).forEach(([id, x]) => x.tries && del(x.tries, `mw/${id}/tries`, date));
   Object.keys(DATA.stars || {}).filter(k => DATA.stars[k].date === date).forEach(k => unstar(k));
@@ -1583,7 +1622,7 @@ function go(v) {
   try { speechSynthesis.cancel(); } catch (e) {}
   render(); scrollTo(0, 0);
 }
-$$('nav button').forEach(b => b.onclick = () => { if (b.dataset.v === 'wenyan') state.wy = null; if (b.dataset.v === 'words') state.cardDay = null; if (b.dataset.v === 'today') state.date = todayIso(); go(b.dataset.v); });
+$$('nav button').forEach(b => b.onclick = () => { if (b.dataset.v === 'wenyan') state.wy = null; if (b.dataset.v === 'gaosi') state.tsi = null; if (b.dataset.v === 'words') state.cardDay = null; if (b.dataset.v === 'today') state.date = todayIso(); go(b.dataset.v); });
 async function render() {
   await ({today, words, wenyan, rewards, parent, media, dict: dictView, mathw: mathView, reading: readView, gaosi: gaosiView})[state.view]();
   app.dataset.view = state.view;
@@ -2499,29 +2538,86 @@ async function mathDetail(z) {
   if ($('#mwDel')) $('#mwDel').onclick = () => askPin('删除这道错题', p => { if (String(p) !== String(pin())) return {error: '家长密码不对'}; mwRemove(z.id); state.mwi = null; render(); return {}; });
 }
 
-/* 高思（11/30 家长要求单开一个模块；入口是飞书上的「小语微课」，点开跳飞书看） */
-const GAOSI = [{name: '小语微课', sub: '高思语文 · 阅读专项微课', url: 'https://icn8stfs18vy.feishuapp.com/app/app_17hwkhg8106', ic: '📖'},
-  {name: 'PET 词汇营', sub: '小鹅通直播 · 进去先点「加入课程」', url: 'https://uzljc.xetlk.com/s/4jOtCN', ic: '🔤'}];
-/* PET 词汇营 8 次赠课（11/30 高思通知原文）；第 n 课对应讲义 Day n */
+/* 高思（11/30 家长要求单开一个模块；入口：飞书「小语微课」、小鹅通「PET 词汇营」；四大时态讲义加密切图 tense.enc） */
+const GAOSI = [{name: '小语微课', sub: '语文 · 阅读专项', url: 'https://icn8stfs18vy.feishuapp.com/app/app_17hwkhg8106', ic: '📖', app: '飞书', c: 'gs-t1'},
+  {name: 'PET 词汇营', sub: '英语 · 直播课', url: 'https://uzljc.xetlk.com/s/4jOtCN', ic: '🔤', app: '小鹅通', c: 'gs-t2'}];
+/* 四大基础时态语法（高思英语老师给的 PDF，15 页）：家长定 12/1 周二开始，5 步；第 5 步是答案 */
+const TENSE = [['2026-12-01', '总览表 + 一般现在时', '重点：三单加 s；用标志词自己造 2 句'], ['2026-12-02', '一般过去时', '重点：不规则动词；自己造 2 句'],
+  ['2026-12-03', '一般将来时 + 现在进行时', '自己各造 2 句'], ['2026-12-04', '对比和易错 + 做 30 道练习题', '打印笔写，答案页家长留着'],
+  ['2026-12-05', '家长对答案，订正错题', '点「看讲义」就是答案，家长拿着对']];
+/* PET 词汇营 8 次赠课（11/30 高思通知原文）；第 n 课对应讲义 Day n；周六撞高思英语线下课 → 家长定 17:00-18:00 看回放 */
 const PETCAMP = [['2026-11-30', '18:00-19:00'], ['2026-12-05', '9:00-10:00'], ['2026-12-07', '18:00-19:00'], ['2026-12-12', '9:00-10:00'],
   ['2026-12-14', '18:00-19:00'], ['2026-12-19', '9:00-10:00'], ['2026-12-21', '18:00-19:00'], ['2026-12-26', '9:00-10:00']];
+const petWhen = d => isoWeekday(d) === 6 ? ['17:00', '18:00', '看回放'] : ['18:00', '19:00', '直播'];
+let TS = null;
 async function gaosiView() {
-  const t = todayIso();
-  app.innerHTML = `<div style="margin-top:6px"><div class="sub">高思课程入口</div><h1 style="margin-top:0">高思</h1></div>
-    ${GAOSI.map(g => `<a class="card" href="${esc(g.url)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-top:12px">
-      <div class="ic" style="width:44px;height:44px;border-radius:14px;background:var(--pri-soft);display:grid;place-items:center;font-size:22px;flex:none">${g.ic}</div>
-      <div style="flex:1"><h2>${esc(g.name)}</h2><div class="sub">${esc(g.sub)}</div></div><span style="color:var(--pri);font-size:22px">›</span></a>`).join('')}
-    <div class="faint" style="margin-top:10px">点开会跳到飞书 / 小鹅通；第一次打开如果要登录，请家长帮忙登好</div>
-    <details class="card grp" style="margin-top:12px"><summary><span>📋 PET 词汇营怎么进课</span><span class="faint">展开</span></summary>
-      <div style="line-height:1.9;margin-top:8px">
-      <b>第一次（家长做一次）</b><br>① 点上面「PET 词汇营」→ 点<b>【加入学习】</b>（不点看不了课）<br>② 用手机号或微信登录——<b>第一次用哪个号，以后一直用这个号</b><br>③ 弹出未成年模式提醒 → 点「知道了」
-      <div style="margin-top:8px"><b>上课时</b>（任选一种）</div>
-      📱 手机/iPad：装「小鹅通学员版」App，登录同一个号 → 找到课程 → 点当天直播<br>💻 电脑：装「鹅直播」登录同一个号；或直接浏览器点链接 → 点当天直播<br>⏰ 进去后等老师上课
-      </div></details>
-    <div class="sec-title">PET 词汇营 · 上课时间</div>
-    <div class="card">${PETCAMP.map(([d, tm], i) => { const past = d < t, now = d === t; return `<div class="row between" style="padding:8px 0;${i ? 'border-top:1px solid var(--line);' : ''}${past ? 'opacity:.45' : ''}">
-      <div><b>第 ${i + 1} 课</b>　${md(d)} ${WD[isoWeekday(d)]} ${tm}</div><span class="${now ? 'tag ok' : 'faint'}">${now ? '今天上课' : past ? '已上' : '讲义 Day' + (i + 1)}</span></div>`; }).join('')}
-      <div class="faint" style="margin-top:8px">课前看讲义 Day 学词，课后写当天作业，家长对答案</div></div>`;
+  if (state.tsi != null) return tenseView(state.tsi);
+  const t = todayIso(), now = new Date(), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const over = d => d < t || (d === t && hm >= petWhen(d)[1]);
+  const ni = PETCAMP.findIndex(([d]) => !over(d)), nx = PETCAMP[ni];
+  const nDone = TENSE.filter((_, i) => tenseOf(i)).length;
+  let hero = '<div class="gs-next">8 节课都上完了，真棒！🎉</div>';
+  if (nx) {
+    const [st, en, how] = petWhen(nx[0]), days = Math.round((new Date(nx[0] + 'T00:00') - new Date(t + 'T00:00')) / 864e5);
+    const when = days === 0 ? (hm >= st ? '正在上课' : '今天') : days === 1 ? '明天' : days === 2 ? '后天' : `${days} 天后`;
+    hero = `<div class="gs-next"><span class="gs-pill">${when}</span><div><b>PET 词汇营 · 第 ${ni + 1} 课</b><div>${md(nx[0])} ${WD[isoWeekday(nx[0])]} ${st}–${en} ${how}</div></div></div>`;
+  }
+  app.innerHTML = `<div class="gs-hero"><div class="gs-kicker">GAOSI · 高思课程</div><h1>高思</h1>${hero}</div>
+    <div class="gs-tiles">${GAOSI.map(g => `<a class="gs-tile ${g.c}" href="${esc(g.url)}" target="_blank" rel="noopener">
+      <span class="gs-ic">${g.ic}</span><b>${esc(g.name)}</b><span class="gs-sub">${esc(g.sub)}</span><span class="gs-go">打开${g.app} ›</span></a>`).join('')}</div>
+    <details class="card grp gs-how"><summary><span>📋 PET 词汇营怎么进课</span><span class="faint">展开</span></summary>
+      <ol class="gs-steps">
+        <li>点上面「PET 词汇营」→ 点<b>【加入学习】</b>（不点看不了课）</li>
+        <li>用手机号或微信登录——<b>第一次用哪个号，以后一直用这个号</b></li>
+        <li>弹出未成年模式提醒 → 点「知道了」</li></ol>
+      <div class="faint" style="margin:6px 0 4px">上课时（任选一种）</div>
+      <div class="gs-ways"><div>📱 <b>手机 / iPad</b><span>装「小鹅通学员版」App，登录同一个号 → 找到课程 → 点当天直播</span></div>
+        <div>💻 <b>电脑</b><span>装「鹅直播」登录同一个号；或浏览器点链接 → 点当天直播</span></div></div>
+      <div class="faint" style="margin-top:8px">⏰ 进去后等老师上课</div></details>
+
+    <div class="card gs-tense">
+      <div class="row between"><div><div class="gs-kicker" style="color:var(--pri)">ENGLISH GRAMMAR</div><h2>📘 四大时态语法</h2></div><div class="gs-frac"><b>${nDone}</b>/${TENSE.length}</div></div>
+      <div class="bar" style="margin:12px 0 4px"><i style="width:${nDone / TENSE.length * 100}%"></i></div>
+      ${TENSE.map(([d, a, b], i) => { const ok = tenseOf(i), today = d === t && !ok; return `<div class="gs-row ${ok ? 'ok' : ''} ${today ? 'now' : ''}">
+        <button class="gs-chk" data-tense="${i}" aria-label="打勾">${ok ? '✓' : i + 1}</button>
+        <div class="gs-body" data-tsi="${i}"><div class="gs-meta">第 ${i + 1} 天 · ${md(d)} ${WD[isoWeekday(d)]}${today ? ' <em>今天</em>' : ''}${ok ? ` · ✓ ${ok.slice(5).replace('-', '/')}` : ''}</div>
+          <div class="gs-tt">${esc(a)}</div><div class="faint">${esc(b)}</div></div>
+        <span class="gs-arrow" data-tsi="${i}">看讲义 ›</span></div>`; }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="row between"><div><div class="gs-kicker" style="color:var(--warn)">PET VOCABULARY CAMP</div><h2>🔤 PET 词汇营 · 8 节课</h2></div><div class="gs-frac"><b>${PETCAMP.filter(([d]) => over(d)).length}</b>/8</div></div>
+      <div class="gs-tl">${PETCAMP.map(([d, tm], i) => { const [st, en, how] = petWhen(d), past = over(d), nxt = i === ni; return `<div class="gs-tli ${past ? 'past' : ''} ${nxt ? 'next' : ''}">
+        <i></i><div style="flex:1"><b>第 ${i + 1} 课</b> <span class="faint">讲义 Day${i + 1}</span>
+          <div class="gs-tm">${md(d)} ${WD[isoWeekday(d)]} · ${st}–${en} ${how}</div>${how === '看回放' ? `<div class="faint">直播 ${tm} 撞高思英语，下午看回放</div>` : ''}</div>
+        <span class="gs-st">${past ? '已上' : nxt ? '下一节' : ''}</span></div>`; }).join('')}</div>
+      <div class="faint" style="margin-top:10px">课前看讲义 Day 学词，课后写当天作业，家长对答案</div></div>`;
+  $$('[data-tense]').forEach(b => b.onclick = () => { const i = +b.dataset.tense, on = !tenseOf(i); setTense(i, on); if (on) toast('完成一步，真棒！👍'); render(); });
+  $$('[data-tsi]').forEach(b => b.onclick = () => { state.tsi = +b.dataset.tsi; render(); scrollTo(0, 0); });
+}
+/* 讲义详情：第 n 步对应 PDF 的那几页（加密图片） */
+async function tenseView(i) {
+  const [d, a, b] = TENSE[i], back = `<button class="daynav" id="tsBack">‹ 高思</button>`;
+  if (!TS) {
+    app.innerHTML = `<div class="row between" style="margin-top:10px">${back}</div><div class="card"><div class="sub">正在打开讲义…</div></div>`;
+    $('#tsBack').onclick = () => { state.tsi = null; render(); };
+    try { TS = await decryptEnc('tense.enc'); } catch (e) {
+      app.innerHTML = `<div class="row between" style="margin-top:10px">${back}</div><div class="card"><h2>打不开</h2><div class="sub" style="margin-top:6px">${e.message === 'nokey' ? '这台设备还没导入带密钥的设置链接，请家长在「家长」页导入最新设置链接。' : '网络不好，稍后再试。'}</div></div>`;
+      $('#tsBack').onclick = () => { state.tsi = null; render(); }; return;
+    }
+  }
+  const ok = tenseOf(i), st = TS.steps[i];
+  app.innerHTML = `<div class="row between" style="margin-top:10px">${back}<span class="faint">${i + 1} / ${TENSE.length}</span></div>
+    <div class="gs-hero sm"><div class="gs-kicker">第 ${i + 1} 天 · ${md(d)} ${WD[isoWeekday(d)]}</div><h1>${esc(a)}</h1><div class="gs-tip">💡 ${esc(b)}</div></div>
+    ${i === 4 ? '<div class="warn">👨‍👩‍👦 这一页是答案，请家长拿着对</div>' : i === 3 ? '<div class="warn">✏️ 练习题打印出来笔写，写完再让家长对答案（第 5 天）</div>' : ''}
+    <div class="card gs-doc">${st.imgs.map(s => `<img src="data:image/jpeg;base64,${s}" alt="">`).join('')}</div>
+    ${ok ? `<div class="ywdone"><b>✓ 已完成 · ${ok.slice(5).replace('-', '/')}</b><button class="btn soft sm" id="tsUndo">取消标记</button></div>` : '<button class="btn block" id="tsDone" style="margin:4px 0 12px">学完了 ✓</button>'}
+    <div class="row between" style="margin:6px 0 10px">${i ? `<button class="daynav" id="tsPrev">‹ 第 ${i} 天</button>` : '<span></span>'}${i < TENSE.length - 1 ? `<button class="daynav" id="tsNext">第 ${i + 2} 天 ›</button>` : ''}</div>`;
+  $('#tsBack').onclick = () => { state.tsi = null; render(); scrollTo(0, 0); };
+  if ($('#tsDone')) $('#tsDone').onclick = () => { setTense(i, true); toast('学完了，真棒！👍'); render(); };
+  if ($('#tsUndo')) $('#tsUndo').onclick = () => { setTense(i, false); render(); };
+  if ($('#tsPrev')) $('#tsPrev').onclick = () => { state.tsi = i - 1; render(); scrollTo(0, 0); };
+  if ($('#tsNext')) $('#tsNext').onclick = () => { state.tsi = i + 1; render(); scrollTo(0, 0); };
 }
 /* 阅读记录 */
 function rdStats(t, n) {
@@ -2797,7 +2893,7 @@ async function parent() {
       ${missTop.length ? `<div class="faint" style="margin-top:12px">最常没做完：${missTop.map(([k, v]) => `${esc(k)} ${v} 次`).join('、')}</div>` : '<div class="faint" style="margin-top:12px">还没有往日数据</div>'}</div>
     ${weekCard(t)}`);
   x += sec('study', `    <div class="card"><h2>学习进度</h2>
-      ${prog('PET 单词卡', s.words_learned, s.cards_total)}${prog('KET 复习', ketDone, (CONTENT.ket || []).length, 'var(--gold)')}${prog('文言文背会', s.wenyan_memorized, s.wenyan_total, 'var(--ok)')}${prog('古诗背会（四下–六下）', GS.new.filter(p => gsHas(p.t, 2)).length, GS.new.length, 'var(--ok)')}${prog('已学古诗复背过', GS.old.filter(o => gsHas(o, 'r')).length, GS.old.length, 'var(--gold)')}</div>
+      ${prog('PET 单词卡', s.words_learned, s.cards_total)}${prog('KET 复习', ketDone, (CONTENT.ket || []).length, 'var(--gold)')}${prog('高思 · 四大时态语法', TENSE.filter((_, i) => tenseOf(i)).length, TENSE.length)}${prog('文言文背会', s.wenyan_memorized, s.wenyan_total, 'var(--ok)')}${prog('古诗背会（四下–六下）', GS.new.filter(p => gsHas(p.t, 2)).length, GS.new.length, 'var(--ok)')}${prog('已学古诗复背过', GS.old.filter(o => gsHas(o, 'r')).length, GS.old.length, 'var(--gold)')}</div>
     ${EX.readCard}${EX.mathCard}${wrongCard}${minCard}
     ${s.history.length > 7 ? `<div class="card"><h2>最近 ${s.history.length} 天</h2><div class="hist">` +
     s.history.map(h => `<i class="${h.total && h.done === h.total ? 'full' : ''}" style="height:${h.total ? Math.max(5, h.done / h.total * 100) : 5}%"></i>`).join('') +
