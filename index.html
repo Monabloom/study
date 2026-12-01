@@ -658,7 +658,13 @@ nav button.on svg{background:var(--pri-soft);animation:hop .45s cubic-bezier(.3,
 </style>
 </head>
 <body>
-<main id="app"></main>
+<main id="app"><div style="margin-top:40vh;text-align:center;color:#a3a3b8;font-size:15px">加载中…</div></main>
+<script>/* 12/1：出错时屏幕上直接显示原因和重新加载按钮，不再一片空白 */
+function showFatal(m) { const a = document.getElementById('app'); if (!a || (a.textContent.trim() && !/加载中/.test(a.textContent))) return;
+  a.innerHTML = '<div style="margin-top:30vh;text-align:center;padding:0 10px"><div style="font-size:40px">😵</div><h2 style="margin:10px 0">没打开，再试一次</h2><div style="color:#a3a3b8;font-size:13px;word-break:break-all">' + String(m).replace(/[<>&]/g, '') + '</div><button onclick="location.reload()" style="margin-top:18px;border:0;border-radius:14px;padding:12px 26px;font:700 15px sans-serif;background:#5b5bd6;color:#fff">重新加载</button></div>'; }
+addEventListener('error', e => showFatal(e.message || '页面出错'));
+addEventListener('unhandledrejection', e => showFatal((e.reason && e.reason.message) || e.reason || '页面出错'));
+setTimeout(() => showFatal('网络太慢，页面没加载完'), 20000);</script>
 <div class="toast" id="toast"></div>
 <nav id="nav">
   <button data-v="today" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 15l2 2 4-4"/></svg>今天</button>
